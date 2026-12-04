@@ -1,1 +1,72 @@
-Hello World! 
+# Grava
+
+Grava is a code-first, modular, high-performance 2D pixel-art game engine written in Rust. It targets dense entity interaction, math-driven movement, particles, and real-time multiplayer.
+
+The project is in its documentation/bootstrap phase. Engine implementation starts with Module 1: Application Core.
+
+## Status
+
+- Planning documents: complete on `docs/bootstrap`.
+- Module 1 (application core): planned, not implemented.
+- Renderer, ECS, editor, assets, and networking: proposed in the roadmap.
+
+There is no runnable engine yet. The root `Cargo.toml` and `src/main.rs` are pre-workspace placeholders and will be replaced in Module 1.
+
+## Documentation
+
+- [`VISION.md`](VISION.md) — product vision, pillars, scope, and non-goals.
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) — layers, crate boundaries, runtime/editor split, timing.
+- [`ROADMAP.md`](ROADMAP.md) — modules, status, and performance targets.
+- [`docs/GLOSSARY.md`](docs/GLOSSARY.md) — shared terminology.
+- [`docs/OPEN_QUESTIONS.md`](docs/OPEN_QUESTIONS.md) — unresolved decisions and recommendations.
+- [`docs/PLATFORMS.md`](docs/PLATFORMS.md) — platform priority and constraints.
+- [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) — performance budgets and measurement plan.
+- [`docs/modules/01-application-core.md`](docs/modules/01-application-core.md) — Module 1 scope and acceptance criteria.
+- [`docs/adr/`](docs/adr/) — architecture decision records.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — branch, review, and Definition of Done workflow.
+- [`CHANGELOG.md`](CHANGELOG.md) — notable changes.
+
+## Target Platforms
+
+Priority order:
+
+1. PC (Windows, macOS, Linux)
+2. Mobile (iOS, Android)
+3. Web (`wasm32-unknown-unknown`)
+4. Console (aspirational; requires vendor SDKs)
+
+## Planned Stack
+
+- Windowing/events: `winit`
+- Rendering: `wgpu`
+- ECS/state: `bevy_ecs`
+- Math: `glam`
+- Serialization: `bincode` for packed assets, `serde` + `ron`/`toml` for scenes and configuration
+- Editor UI: `egui` (editor only)
+- WASM clock: `web-time`
+
+## Prerequisites
+
+- Rust with Edition 2024 support (Rust 1.85 or newer).
+- For WASM checks: the `wasm32-unknown-unknown` target. With rustup:
+
+```bash
+rustup target add wasm32-unknown-unknown
+```
+
+The current development machine uses a Homebrew Rust toolchain without rustup; install the WASM target through your toolchain manager or use a rustup-managed toolchain for cross-target checks.
+
+## Planned Commands
+
+Once the workspace exists:
+
+```bash
+cargo run -p grava-client
+cargo test --workspace
+cargo clippy --workspace --all-targets -- -D warnings
+cargo check -p grava-engine -p grava-client --target wasm32-unknown-unknown
+```
+
+## License
+
+Not decided yet. See `docs/OPEN_QUESTIONS.md`.
