@@ -9,7 +9,8 @@ sequenceDiagram
     A->>E: resume()
     E->>G: on_resume()
     A-->>W: request_redraw()
-    Note over A: duplicate resumes do not recreate the window; later modules recreate render surfaces
+    Note over A: Duplicate resumes do not recreate the window
+    Note over A: Later modules recreate render surfaces
 
     loop running and not suspended
         W->>A: about_to_wait()
