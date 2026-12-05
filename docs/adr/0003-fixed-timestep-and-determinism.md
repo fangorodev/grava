@@ -3,6 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-10-17
 - **Supersedes:** the earlier provisional variable-dt-only loop plan
+- **Superseded by:** none
 
 ## Context
 

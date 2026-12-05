@@ -13,10 +13,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Architecture Decision Records for workspace layout, runtime/winit hosting, fixed-timestep simulation, WASM clock, scene/asset formats, multiplayer direction, editor/runtime UI, and console/asset protection.
 - Contribution workflow with branch naming, review-before-commit, Definition of Done, and dependency policy.
 - README with project status and documentation map.
+- Mermaid diagrams for the architecture layer model, dependency direction, and engine frame/event loop.
 
 ### Changed
 
 - Consolidated target platforms, multiplayer scope, performance targets, and serialization decisions into the planning documents.
+- Aligned the ADR front matter in `CONTRIBUTING.md` and the accepted ADRs with the ADR template.
 
 ### Removed
 

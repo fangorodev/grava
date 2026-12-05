@@ -101,8 +101,10 @@ ADR format:
 ```markdown
 # NNNN. Title
 
-- Status: Proposed | Accepted | Superseded | Rejected
-- Date: YYYY-MM-DD
+- **Status:** Proposed | Accepted | Superseded | Rejected
+- **Date:** YYYY-MM-DD
+- **Supersedes:** none
+- **Superseded by:** none
 
 ## Context
 

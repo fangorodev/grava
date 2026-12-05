@@ -8,14 +8,20 @@ This document describes how Grava is structured and which boundaries must remain
 
 Grava is split into a lightweight runtime and a thin editor:
 
-```text
-grava-client / games
-        |
-        v
-grava-engine  <----  grava-plugin-*
-        ^
-        |
-grava-editor (later, egui)
+```mermaid
+flowchart TB
+    client["grava-client / game clients"]
+    editor["grava-editor<br/>(later, egui)"]
+    plugins["grava-plugin-*<br/>compile-time plugins"]
+
+    engine["grava-engine<br/>runtime library"]
+
+    platform["platform & core libraries<br/>winit · wgpu · bevy_ecs · glam · bincode"]
+
+    client --> engine
+    editor --> engine
+    plugins --> engine
+    engine --> platform
 ```
 
 1. **Runtime (`grava-engine`)**
@@ -74,11 +80,12 @@ Approved exceptions, with scope:
 
 Dependency direction:
 
-```text
-grava-client  -> grava-engine
-grava-editor  -> grava-engine
-grava-plugin-* -> grava-engine (public API only)
-grava-engine  -> platform libraries and core data crates
+```mermaid
+flowchart LR
+    client["grava-client"] --> engine["grava-engine"]
+    editor["grava-editor"] --> engine
+    plugin["grava-plugin-*"] -->|public API only| engine
+    engine --> platform["platform & core libraries"]
 ```
 
 Forbidden:
@@ -118,35 +125,45 @@ Determinism caveat: floating-point results can differ across platforms, compiler
 
 Native and web share the same logical flow:
 
-```text
-resumed
-  -> create window (once; guard duplicate resumes)
-  -> reset clock
-  -> request redraw
+```mermaid
+sequenceDiagram
+    participant W as Winit event loop
+    participant A as WinitApp adapter
+    participant E as Engine
+    participant G as GameState
 
-about_to_wait
-  -> request redraw while running and not suspended
+    W->>A: resumed()
+    A->>A: create window (once), reset clock
+    A->>E: resume()
+    E->>G: on_resume()
+    A-->>W: request_redraw()
+    Note over A: duplicate resumes do not recreate the window; later modules recreate render surfaces
 
-redraw_requested
-  -> advance simulation by accumulated real time (0..N fixed ticks)
-  -> render with interpolation alpha
-  -> request next redraw
+    loop running and not suspended
+        W->>A: about_to_wait()
+        A-->>W: request_redraw()
+        W->>A: RedrawRequested
+        A->>E: advance()
+        Note over E,G: 0..N fixed ticks: update(TickInfo) per tick
+        E-->>A: FrameInfo (alpha, tick index)
+        A->>E: render(&frame)
+        E->>G: render(alpha)
+    end
 
-resized / scale_factor_changed
-  -> update WindowMetrics
-  -> notify game
+    W->>A: Resized / ScaleFactorChanged
+    A->>E: resize(WindowMetrics)
+    E->>G: on_resize(metrics)
 
-suspended
-  -> pause simulation, notify game
+    W->>A: suspended()
+    A->>E: suspend()
+    E->>G: on_suspend()
 
-resumed (again)
-  -> reset clock, notify game, recreate surfaces in later modules
+    W->>A: CloseRequested
+    A-->>W: exit event loop
 
-close_requested
-  -> exit event loop
-
-exiting
-  -> shutdown game state
+    W->>A: exiting()
+    A->>E: shutdown()
+    E->>G: on_exit()
 ```
 
 Platform strategy:
