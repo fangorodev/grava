@@ -1,0 +1,39 @@
+sequenceDiagram
+    participant W as Winit event loop
+    participant A as WinitApp adapter
+    participant E as Engine
+    participant G as GameState
+
+    W->>A: resumed()
+    A->>A: create window (once), reset clock
+    A->>E: resume()
+    E->>G: on_resume()
+    A-->>W: request_redraw()
+    Note over A: Duplicate resumes do not recreate the window
+    Note over A: Later modules recreate render surfaces
+
+    loop running and not suspended
+        W->>A: about_to_wait()
+        A-->>W: request_redraw()
+        W->>A: RedrawRequested
+        A->>E: advance()
+        Note over E,G: 0..N fixed ticks: update(TickInfo) per tick
+        E-->>A: FrameInfo (alpha, tick index)
+        A->>E: render(&frame)
+        E->>G: render(alpha)
+    end
+
+    W->>A: Resized / ScaleFactorChanged
+    A->>E: resize(WindowMetrics)
+    E->>G: on_resize(metrics)
+
+    W->>A: suspended()
+    A->>E: suspend()
+    E->>G: on_suspend()
+
+    W->>A: CloseRequested
+    A-->>W: exit event loop
+
+    W->>A: exiting()
+    A->>E: shutdown()
+    E->>G: on_exit()
