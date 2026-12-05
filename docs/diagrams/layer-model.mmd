@@ -1,0 +1,13 @@
+flowchart TB
+    client["grava-client / game clients"]
+    editor["grava-editor<br/>(later, egui)"]
+    plugins["grava-plugin-*<br/>compile-time plugins"]
+
+    engine["grava-engine<br/>runtime library"]
+
+    platform["platform & core libraries<br/>winit · wgpu · bevy_ecs · glam · bincode"]
+
+    client --> engine
+    editor --> engine
+    plugins --> engine
+    engine --> platform

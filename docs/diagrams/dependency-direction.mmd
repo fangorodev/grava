@@ -1,0 +1,5 @@
+flowchart LR
+    client["grava-client"] --> engine["grava-engine"]
+    editor["grava-editor"] --> engine
+    plugin["grava-plugin-*"] -->|public API only| engine
+    engine --> platform["platform & core libraries"]

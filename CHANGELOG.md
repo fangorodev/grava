@@ -13,7 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Architecture Decision Records for workspace layout, runtime/winit hosting, fixed-timestep simulation, WASM clock, scene/asset formats, multiplayer direction, editor/runtime UI, and console/asset protection.
 - Contribution workflow with branch naming, review-before-commit, Definition of Done, and dependency policy.
 - README with project status and documentation map.
-- Mermaid diagrams for the architecture layer model, dependency direction, and engine frame/event loop.
+- Standalone Mermaid diagram sources in `docs/diagrams/` for the architecture layer model, dependency direction, and engine frame/event loop, rendered by `termaid` and referenced from `ARCHITECTURE.md`.
 
 ### Changed
 

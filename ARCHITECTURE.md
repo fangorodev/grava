@@ -8,21 +8,9 @@ This document describes how Grava is structured and which boundaries must remain
 
 Grava is split into a lightweight runtime and a thin editor:
 
-```mermaid
-flowchart TB
-    client["grava-client / game clients"]
-    editor["grava-editor<br/>(later, egui)"]
-    plugins["grava-plugin-*<br/>compile-time plugins"]
-
-    engine["grava-engine<br/>runtime library"]
-
-    platform["platform & core libraries<br/>winit · wgpu · bevy_ecs · glam · bincode"]
-
-    client --> engine
-    editor --> engine
-    plugins --> engine
-    engine --> platform
-```
+> Diagram: [`docs/diagrams/layer-model.mmd`](docs/diagrams/layer-model.mmd)
+>
+> Render with `termaid docs/diagrams/layer-model.mmd`.
 
 1. **Runtime (`grava-engine`)**
    - Owns the game loop, window host, timing, simulation stepping, rendering, ECS integration, input, assets, and platform abstractions.
@@ -80,13 +68,9 @@ Approved exceptions, with scope:
 
 Dependency direction:
 
-```mermaid
-flowchart LR
-    client["grava-client"] --> engine["grava-engine"]
-    editor["grava-editor"] --> engine
-    plugin["grava-plugin-*"] -->|public API only| engine
-    engine --> platform["platform & core libraries"]
-```
+> Diagram: [`docs/diagrams/dependency-direction.mmd`](docs/diagrams/dependency-direction.mmd)
+>
+> Render with `termaid docs/diagrams/dependency-direction.mmd`.
 
 Forbidden:
 
@@ -125,46 +109,9 @@ Determinism caveat: floating-point results can differ across platforms, compiler
 
 Native and web share the same logical flow:
 
-```mermaid
-sequenceDiagram
-    participant W as Winit event loop
-    participant A as WinitApp adapter
-    participant E as Engine
-    participant G as GameState
-
-    W->>A: resumed()
-    A->>A: create window (once), reset clock
-    A->>E: resume()
-    E->>G: on_resume()
-    A-->>W: request_redraw()
-    Note over A: duplicate resumes do not recreate the window; later modules recreate render surfaces
-
-    loop running and not suspended
-        W->>A: about_to_wait()
-        A-->>W: request_redraw()
-        W->>A: RedrawRequested
-        A->>E: advance()
-        Note over E,G: 0..N fixed ticks: update(TickInfo) per tick
-        E-->>A: FrameInfo (alpha, tick index)
-        A->>E: render(&frame)
-        E->>G: render(alpha)
-    end
-
-    W->>A: Resized / ScaleFactorChanged
-    A->>E: resize(WindowMetrics)
-    E->>G: on_resize(metrics)
-
-    W->>A: suspended()
-    A->>E: suspend()
-    E->>G: on_suspend()
-
-    W->>A: CloseRequested
-    A-->>W: exit event loop
-
-    W->>A: exiting()
-    A->>E: shutdown()
-    E->>G: on_exit()
-```
+> Diagram: [`docs/diagrams/engine-loop.mmd`](docs/diagrams/engine-loop.mmd)
+>
+> Render with `termaid docs/diagrams/engine-loop.mmd`.
 
 Platform strategy:
 
