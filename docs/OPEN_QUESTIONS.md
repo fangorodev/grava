@@ -9,7 +9,11 @@ These are unresolved decisions. Each entry records why it matters, a recommendat
 These are settled and should not be reopened casually:
 
 - **Simulation rate:** fixed 60 Hz simulation with render interpolation. See ADR 0003.
-- **Multiplayer scope:** online real-time and local co-op are both in scope; the authority model remains flexible. See ADR 0006.
+- **Multiplayer scope:** online real-time and local co-op are both in scope. See ADR 0006.
+- **Multiplayer authority and topology:** P2P-first with a trusted host; deterministic rollback combat tier plus host-authoritative environment tier. A dedicated server is an optional host, not a different model. See ADR 0009.
+- **Determinism:** bounded to the combat tier; cosmetic effects are local and never synchronized. Constrained `f32` first, fixed-point as a fallback. See ADR 0010.
+- **Licensing:** dual MIT/Apache-2.0. `LICENSE-MIT` and `LICENSE-APACHE` are added before public distribution.
+- **Remote hosting and CI:** GitHub, with a GitHub Actions workflow (fmt, clippy, test, check, WASM) added alongside the M1 workspace.
 - **Scene format:** RON scenes/prefabs, TOML project configuration, `bincode` asset packs. See ADR 0005.
 - **Editor UI:** egui is editor-only; runtime UI is separate. See ADR 0007.
 - **Console and asset protection:** console is aspirational; packing/obfuscation is not DRM. See ADR 0008.
@@ -18,40 +22,28 @@ These are settled and should not be reopened casually:
 
 ## Networking and Determinism
 
-### Multiplayer authority model
-
-- **Why:** Server-authoritative prediction, deterministic lockstep, and hybrid models impose different requirements on simulation, input, and state serialization.
-- **Recommendation:** Keep the simulation deterministic-friendly and input-command-based now. Decide by M9. For a dense action game, server-authoritative simulation with client prediction and reconciliation is the most likely default; add rollback only if the genre requires it.
-- **Needed by:** M9 (architecture must remain compatible from M3 onward).
-
-### Cross-platform determinism strategy
-
-- **Why:** Floating-point math can differ across CPUs, compilers, optimization levels, and WebAssembly. Lockstep and strict replays require identical results.
-- **Recommendation:** Start with deterministic-friendly rules (fixed tick, ordered iteration, seeded RNG, no wall-clock in simulation) and tolerance-based reconciliation. If strict lockstep becomes a requirement, evaluate fixed-point math for simulation-critical values.
-- **Needed by:** M3 (rules), M9 (netcode model).
-
 ### Network transport
 
 - **Why:** Native and WASM need compatible transports. UDP is available natively but not directly in browsers; WebTransport/WebRTC introduce browser constraints.
-- **Recommendation:** Keep transport behind an abstraction. Evaluate a UDP-based native transport plus WebTransport/WebRTC for web. Do not let transport types leak into simulation code.
+- **Recommendation:** Keep transport behind a swappable abstraction. Sessions are P2P with a minimal signaling/relay service for matchmaking and NAT traversal; the relay never simulates. Evaluate a UDP-based native transport plus WebTransport/WebRTC for web. Do not let transport types leak into simulation code.
 - **Needed by:** M9.
 
 ### Online services
 
 - **Why:** Matchmaking, relay servers, NAT traversal, accounts, and telemetry are significant scope.
-- **Recommendation:** Treat matchmaking/accounts as game- or service-level concerns, not engine core. Provide transport and session primitives; leave service integration to the game.
+- **Recommendation:** A minimal signaling/relay service is required for P2P connectivity and belongs to the transport layer, not simulation. Treat broader matchmaking, accounts, and telemetry as game- or service-level concerns. Provide transport and session primitives; leave service integration to the game.
 - **Needed by:** M9.
 
 ### Replays and save/load
 
 - **Why:** Replays require initial state plus tick-indexed input commands; save/load requires versioned scene and world serialization.
-- **Recommendation:** Design the input command stream and scene format to support replays. Add save/load in M5, replay support alongside M9.
+- **Recommendation:** Design the input command stream and scene format to support replays. Add the determinism replay/hash harness in M3 and save/load in M5; full replay support lands with M9.
 - **Needed by:** M5 and M9.
 
 ### Anti-cheat and security
 
 - **Why:** Server authority and client prediction affect trust boundaries.
-- **Recommendation:** Do not promise anti-cheat. Document trust boundaries and make server-authoritative validation possible. Anti-cheat is a game/service responsibility.
+- **Recommendation:** Do not promise anti-cheat. The trusted-host P2P model (ADR 0009) accepts host cheating and client input tampering; document these trust boundaries. Dedicated-server validation remains possible later. Anti-cheat is a game/service responsibility.
 - **Needed by:** M9.
 
 ## Simulation and Runtime
@@ -138,28 +130,16 @@ These are settled and should not be reopened casually:
 
 ## Project and Process
 
-### Licensing
-
-- **Why:** The repository needs a license before external contributions or distribution.
-- **Recommendation:** Use dual MIT/Apache-2.0, the Rust ecosystem default. Decide before the first public release; add `LICENSE-MIT` and `LICENSE-APACHE`.
-- **Needed by:** Before public distribution.
-
 ### Plugin API versioning
 
 - **Why:** Plugins are compile-time crates; breaking engine APIs will break them.
 - **Recommendation:** Keep the public API small and version the engine pre-1.0 with documented breaking changes. Do not promise plugin ABI stability before 1.0.
 - **Needed by:** M3 onward.
 
-### CI and remote hosting
-
-- **Why:** The Definition of Done assumes automated checks; the repository currently has no remote.
-- **Recommendation:** Add a CI workflow for fmt, clippy, test, check, and WASM check when a remote is created. Until then, run the commands locally and record results in the review summary.
-- **Needed by:** Before the first remote push.
-
 ### WASM target availability
 
-- **Why:** The current development toolchain is Homebrew Rust without rustup; the WASM target may not be installed.
-- **Recommendation:** Install a rustup-managed toolchain for cross-target checks, or configure the current toolchain's target support. CI should use rustup with `wasm32-unknown-unknown`.
+- **Why:** Cross-target checks need the `wasm32-unknown-unknown` target; a non-rustup toolchain cannot install it easily.
+- **Recommendation:** The development toolchain is now rustup-managed. Install the target with `rustup target add wasm32-unknown-unknown` and keep CI on rustup.
 - **Needed by:** M1.
 
 ### Browser harness

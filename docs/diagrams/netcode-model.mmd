@@ -1,0 +1,17 @@
+flowchart TB
+    mode_pvp["Platform fighter PvP<br/>1v1 / 2v2 first"]
+    mode_coop["Horde co-op PvE"]
+    mode_ctn["Capture the nexus PvPvE"]
+
+    combat["Combat tier — deterministic rollback<br/>inputs only over full mesh<br/>players · hitboxes · projectiles · timers"]
+    env["Environment tier — host-authoritative<br/>host simulates AI · waves · npc state<br/>clients predict own player"]
+    cosmetic["Cosmetic tier — local only<br/>particles · decorative sprites · never synced"]
+
+    mode_pvp --> combat
+    mode_coop --> combat
+    mode_coop --> env
+    mode_ctn --> combat
+    mode_ctn --> env
+
+    combat -.-> cosmetic
+    env -.-> cosmetic

@@ -77,8 +77,8 @@ Multiplayer is a core requirement:
 - Both online real-time and local co-op/same-device play are in scope.
 - The simulation runs at a fixed 60 Hz tick rate with render interpolation.
 - Input is captured as per-tick commands so it can be buffered, predicted, replayed, or synchronized.
-- The authority model is deliberately flexible for now: server-authoritative prediction, lockstep, and other models remain open. The architecture must not make any of them impossible.
-- Determinism strategy (floating-point tolerance, fixed-point math, ordered iteration) is an open decision. See `docs/OPEN_QUESTIONS.md`.
+- Multiplayer is P2P-first with a trusted host: a deterministic rollback combat tier for players and a host-authoritative environment tier for enemy AI and waves. A dedicated server is an optional future host, not a different model. See ADR 0009.
+- Determinism is bounded to the combat tier; cosmetic effects are simulated locally. See ADR 0010.
 
 ## Performance Baseline
 

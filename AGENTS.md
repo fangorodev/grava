@@ -61,7 +61,7 @@ If a request conflicts with an accepted ADR, stop and ask. Do not silently chang
 - Simulation code must not read wall-clock time or OS state.
 - Input is designed as a per-tick command stream for prediction, replay, and synchronization.
 - Multiplayer is core: online and local co-op are both in scope.
-- The authority model remains flexible. Do not add transport or netcode types to simulation code.
+- Multiplayer is P2P-first with a trusted host (rollback combat tier, host-authoritative environment tier). Do not add transport or netcode types to simulation code.
 - Preserve deterministic-friendly rules from M3 onward: stable ordering, seeded RNG, no unordered iteration in simulation.
 - Do not promise strict cross-platform determinism or anti-cheat until an ADR says so.
 
