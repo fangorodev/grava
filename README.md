@@ -6,7 +6,7 @@ The project is in its documentation/bootstrap phase. Engine implementation start
 
 ## Status
 
-- Planning documents: complete on `docs/bootstrap`.
+- Planning documents: complete, with multiplayer and determinism direction recorded in ADR 0009 and ADR 0010.
 - Module 1 (application core): planned, not implemented.
 - Renderer, ECS, editor, assets, and networking: proposed in the roadmap.
 
@@ -69,4 +69,4 @@ cargo check -p grava-engine -p grava-client --target wasm32-unknown-unknown
 
 ## License
 
-Not decided yet. See `docs/OPEN_QUESTIONS.md`.
+Dual-licensed under either MIT or Apache-2.0, at your option. `LICENSE-MIT` and `LICENSE-APACHE` will be added before public distribution.

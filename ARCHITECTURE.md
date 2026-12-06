@@ -101,9 +101,33 @@ The simulation runs at a fixed 60 Hz. Rendering runs at the display rate.
 - Suspension resets the clock so suspended time is not simulated.
 - Input is captured as per-tick commands for multiplayer, replays, and prediction.
 - Simulation code must not read wall-clock time, OS state, or unordered iteration order.
-- The authority model is not fixed yet. The simulation and input model must remain compatible with server-authoritative prediction, lockstep, and replay.
+- Multiplayer is P2P-first with a trusted host; the simulation and input model must remain compatible with rollback, host authority, lockstep, and replay. See ADR 0009.
 
-Determinism caveat: floating-point results can differ across platforms, compilers, and optimization settings. If strict cross-platform determinism is required, the engine needs a deliberate strategy (fixed-point math, controlled ordering, or tolerant reconciliation). This is an open decision.
+Determinism is bounded (ADR 0010): the combat tier must be reproducible from inputs plus seed, while cosmetic effects are local and unsynchronized. Floating-point results can still differ across platforms and compilers, so combat-tier math uses constrained operations and a determinism harness rather than a global fixed-point requirement.
+
+## Multiplayer Model
+
+Sessions are peer-to-peer with one trusted host; no dedicated server is required. The simulation never sees transport types. Decisions are recorded in ADR 0009 and ADR 0010.
+
+> Diagram: [`docs/diagrams/netcode-model.mmd`](docs/diagrams/netcode-model.mmd)
+>
+> Render with `termaid docs/diagrams/netcode-model.mmd`.
+
+Three tiers, composed per mode:
+
+| Tier | Model | Networked data |
+|---|---|---|
+| Combat — players, hitboxes, projectiles, timers, abilities | Deterministic rollback over a full mesh | per-tick input commands only |
+| Environment — enemy AI, waves, NPC state | Host-authoritative (trusted peer) | spawn events and authoritative transforms |
+| Cosmetic — particles, decorative sprites | Local; never synchronized | none |
+
+- Platform-fighter PvP uses the combat tier only.
+- Horde co-op and capture-the-nexus use the combat and environment tiers.
+- Cosmetic effects are never part of rollback or synchronization.
+- The input layer supports rollback and input-delay lockstep per session over the same tick and command stream.
+- A minimal signaling/relay service handles matchmaking and NAT traversal and never simulates.
+- Trusted-host cheating and client input tampering are accepted; no anti-cheat guarantee is made.
+- Launch scope is 1v1 and 2v2 PvP; larger sessions are validated by network testing.
 
 ## Frame and Event Flow
 

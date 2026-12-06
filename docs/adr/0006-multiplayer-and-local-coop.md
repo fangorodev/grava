@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-10-17
 - **Supersedes:** none
-- **Superseded by:** none
+- **Superseded by:** 0009 (authority model only; other constraints stand)
 
 ## Context
 

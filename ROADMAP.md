@@ -111,11 +111,13 @@ Establish the source-of-truth documents, terminology, roadmap, module specs, ADR
 
 ### M9 — Online multiplayer
 
-- Transport selection for native and WASM.
-- Authority model decision (server-authoritative prediction, lockstep, or hybrid).
-- Client prediction and reconciliation, or lockstep input synchronization.
-- Snapshot/command serialization, late join, reconnect.
-- Rollback only if the chosen model and genre require it.
+- Implement the P2P model from ADR 0009: deterministic rollback combat tier and host-authoritative environment tier.
+- Transport selection for native and WASM; transport stays swappable and out of simulation types.
+- Minimal signaling/relay service for matchmaking and NAT traversal.
+- Client prediction of the local player; snapshot/command serialization, late join, reconnect.
+- Deterministic replay harness and desync detection (M3 foundation).
+- Input-delay lockstep as a per-session fallback over the same input layer.
+- Dedicated-server hosting as an optional additional host, not a simulation fork.
 - Local multiplayer remains supported.
 
 ### M10 — Export and platform hardening
@@ -145,7 +147,8 @@ These are validation targets, not guarantees. Web and mobile budgets will be set
 
 - Fixed 60 Hz simulation with render interpolation.
 - Multiplayer is core: online and local co-op.
-- Authority model remains flexible; no architecture choice may preclude server-authoritative prediction or lockstep.
+- Multiplayer is P2P-first with a trusted host; deterministic rollback combat tier plus host-authoritative environment tier. A dedicated server is an optional host, not a different model (ADR 0009).
+- Determinism is bounded to the combat tier; cosmetic effects are local and never synchronized (ADR 0010).
 - Human-readable RON scenes, TOML project config, `bincode` asset packs.
 - egui is editor-only; runtime UI is separate.
 - Compile-time plugins, not runtime dynamic libraries.
@@ -156,10 +159,10 @@ These are validation targets, not guarantees. Web and mobile budgets will be set
 
 See `docs/OPEN_QUESTIONS.md`. The highest-impact open items are:
 
-- Multiplayer authority model and transport.
-- Determinism strategy for cross-platform simulation.
+- Rollback window sizing and worst-link handling (M9 details).
+- Signaling/relay service selection (M9).
+- Cross-platform PvP and the fixed-point upgrade path (deferred; ADR 0010).
 - Runtime UI implementation.
 - Audio crate and architecture.
 - Gamepad support timing.
 - Console feasibility.
-- Licensing.

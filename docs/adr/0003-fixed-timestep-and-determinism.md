@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-10-17
 - **Supersedes:** the earlier provisional variable-dt-only loop plan
-- **Superseded by:** none
+- **Superseded by:** 0009 and 0010 (authority and determinism only; the fixed-timestep decision stands)
 
 ## Context
 
