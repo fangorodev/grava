@@ -1,6 +1,6 @@
 # Module 1 — Application Core
 
-- **Status:** Planned
+- **Status:** In progress
 - **Branch:** `feat/module-1-app-core`
 - **Depends on:** M0 documentation bootstrap
 - **Blocks:** M2 renderer, M3 simulation core
@@ -215,24 +215,24 @@ Winit event dispatch itself is not unit-tested in this module. Keep the timing a
 
 ## Acceptance Criteria
 
-- [ ] Workspace exists with `grava-engine` and `grava-client`.
-- [ ] Root placeholder package/`src/main.rs` is removed.
-- [ ] Only approved dependencies are present.
-- [ ] Native client opens a window and exits on close.
-- [ ] Window resize and DPI changes update `WindowMetrics` and reach `GameState::on_resize`.
-- [ ] Simulation runs at fixed 60 Hz with interpolation alpha.
-- [ ] Catch-up is capped and excess time is discarded.
-- [ ] Suspend/resume resets timing.
-- [ ] Public API uses only engine-owned types; no winit types leak.
-- [ ] `Engine` is steppable; `run` is a convenience path.
-- [ ] No `unwrap` or `panic!` in engine code for recoverable failures.
-- [ ] `cargo fmt --all --check` passes.
-- [ ] `cargo clippy --workspace --all-targets -- -D warnings` passes.
-- [ ] `cargo test --workspace` passes.
-- [ ] `cargo check --workspace` passes.
-- [ ] `cargo check -p grava-engine -p grava-client --target wasm32-unknown-unknown` passes.
-- [ ] Module spec, roadmap, changelog, and README are updated.
-- [ ] ADRs 0001–0004 are consistent with the implementation.
+- [x] Workspace exists with `grava-engine` and `grava-client`.
+- [x] Root placeholder package/`src/main.rs` is removed.
+- [x] Only approved dependencies are present.
+- [x] Native client opens a window and exits on close.
+- [x] Window resize and DPI changes update `WindowMetrics` and reach `GameState::on_resize`.
+- [x] Simulation runs at fixed 60 Hz with interpolation alpha.
+- [x] Catch-up is capped and excess time is discarded.
+- [x] Suspend/resume resets timing.
+- [x] Public API uses only engine-owned types; no winit types leak.
+- [x] `Engine` is steppable; `run` is a convenience path.
+- [x] No `unwrap` or `panic!` in engine code for recoverable failures.
+- [x] `cargo fmt --all --check` passes.
+- [x] `cargo clippy --workspace --all-targets -- -D warnings` passes.
+- [x] `cargo test --workspace` passes.
+- [x] `cargo check --workspace` passes.
+- [x] `cargo check -p grava-engine -p grava-client --target wasm32-unknown-unknown` passes.
+- [x] Module spec, roadmap, changelog, and README are updated.
+- [x] ADRs 0001–0004 are consistent with the implementation.
 
 ## Review Gate
 

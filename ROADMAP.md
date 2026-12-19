@@ -16,8 +16,8 @@ This is the high-level module plan. Detailed scope and acceptance criteria live 
 
 | ID | Module | Status | Branch / spec |
 |---|---|---|---|
-| M0 | Documentation bootstrap | In progress | `docs/bootstrap` |
-| M1 | Application core | Planned | `feat/module-1-app-core` — `docs/modules/01-application-core.md` |
+| M0 | Documentation bootstrap | Done | `docs/bootstrap` |
+| M1 | Application core | In progress | `feat/module-1-app-core` — `docs/modules/01-application-core.md` |
 | M2 | Renderer abstraction | Proposed | spec not written |
 | M3 | Simulation core | Proposed | spec not written |
 | M4 | Input and local multiplayer | Proposed | spec not written |

@@ -2,15 +2,15 @@
 
 Grava is a code-first, modular, high-performance 2D pixel-art game engine written in Rust. It targets dense entity interaction, math-driven movement, particles, and real-time multiplayer.
 
-The project is in its documentation/bootstrap phase. Engine implementation starts with Module 1: Application Core.
+The project has completed its documentation bootstrap and is implementing Module 1: Application Core.
 
 ## Status
 
 - Planning documents: complete, with multiplayer and determinism direction recorded in ADR 0009 and ADR 0010.
-- Module 1 (application core): planned, not implemented.
+- Module 1 (application core): implemented on `feat/module-1-app-core`; awaiting review and merge.
 - Renderer, ECS, editor, assets, and networking: proposed in the roadmap.
 
-There is no runnable engine yet. The root `Cargo.toml` and `src/main.rs` are pre-workspace placeholders and will be replaced in Module 1.
+The repository is a virtual Cargo workspace with `crates/grava-engine` (engine library) and `crates/grava-client` (dummy client binary). The client opens a window and logs fixed-tick progress. Rendering, ECS, input, assets, editor, and networking are not implemented yet.
 
 ## Documentation
 
@@ -54,16 +54,16 @@ Priority order:
 rustup target add wasm32-unknown-unknown
 ```
 
-The current development machine uses a Homebrew Rust toolchain without rustup; install the WASM target through your toolchain manager or use a rustup-managed toolchain for cross-target checks.
+Module 1 is compile-checked for WASM; a browser harness is deferred to Module 2.
 
-## Planned Commands
-
-Once the workspace exists:
+## Commands
 
 ```bash
 cargo run -p grava-client
-cargo test --workspace
+cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+cargo check --workspace
 cargo check -p grava-engine -p grava-client --target wasm32-unknown-unknown
 ```
 

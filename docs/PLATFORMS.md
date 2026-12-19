@@ -70,10 +70,10 @@ Exact commands live in `AGENTS.md` and `CONTRIBUTING.md`.
 
 ## Development Environment Note
 
-The current machine uses a Homebrew Rust toolchain without rustup. The `wasm32-unknown-unknown` target may not be installed. For cross-target checks, use a rustup-managed toolchain:
+The development toolchain is rustup-managed so the `wasm32-unknown-unknown` target can be installed for cross-target checks:
 
 ```bash
 rustup target add wasm32-unknown-unknown
 ```
 
-CI should use a rustup toolchain and include the WASM target from the first workflow.
+CI uses a rustup toolchain and includes the WASM target from the first workflow.
