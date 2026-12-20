@@ -136,12 +136,6 @@ These are settled and should not be reopened casually:
 - **Recommendation:** Keep the public API small and version the engine pre-1.0 with documented breaking changes. Do not promise plugin ABI stability before 1.0.
 - **Needed by:** M3 onward.
 
-### WASM target availability
-
-- **Why:** Cross-target checks need the `wasm32-unknown-unknown` target; a non-rustup toolchain cannot install it easily.
-- **Recommendation:** The development toolchain is now rustup-managed. Install the target with `rustup target add wasm32-unknown-unknown` and keep CI on rustup.
-- **Needed by:** M1.
-
 ### Browser harness
 
 - **Why:** M1 is compile-check-only for Web; actual browser execution needs `wasm-bindgen`, an HTML/canvas host, and packaging.
